@@ -1,0 +1,1020 @@
+<!DOCTYPE html>
+<html lang="bg">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="google-site-verification" content="zs_JmyJXlGPdSuHjc1mRdGlJySQp56zHTwlZ8M2eIEg" />
+  <title>Djigit Tuning Plovdiv — Чип тунинг, софтуерни решения и диагностика</title>
+  <meta name="description" content="Djigit Tuning Plovdiv — специализиран автомобилен сервиз в Северна промишлена зона, Пловдив. Чип тунинг (Stage 1), DPF/EGR решения, компютърна диагностика и архивиране на оригиналния файл. Пон–Пет 09:00–17:00 ч." />
+  <meta name="keywords" content="чип тунинг Пловдив, диагностика Пловдив, Djigit Tuning Plovdiv, софтуерни решения, DPF EGR Пловдив, Stage 1 тунинг" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#f97316" />
+
+  <!-- Open Graph (за Viber / Facebook / Messenger) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="bg_BG" />
+  <meta property="og:title" content="Djigit Tuning Plovdiv — Чип тунинг и диагностика" />
+  <meta property="og:description" content="Прецизен софтуерен тунинг, компютърна диагностика и софтуерни решения в Пловдив. Оценка 4,9/5 от 31 отзива. Пон–Пет: 09:00–17:00 ч." />
+  <meta property="og:url" content="https://djigittuningplovdiv24.netlify.app/" />
+
+  <!-- Favicon (иконка в таба на браузъра) -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23f97316'/%3E%3Ctext x='50%25' y='55%25' dominant-baseline='middle' text-anchor='middle' font-family='Arial,sans-serif' font-size='28' font-weight='900' fill='white'%3EDT%3C/text%3E%3C/svg%3E" />
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@600;700;800;900&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet" />
+
+  <!-- Structured Data (JSON-LD за Google) -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "AutoRepair",
+    "name": "Djigit Tuning Plovdiv",
+    "description": "Специализиран автомобилен сервиз в Северна промишлена зона, Пловдив. Чип тунинг (Stage 1), софтуерни решения и компютърна диагностика.",
+    "url": "https://djigittuningplovdiv24.netlify.app/",
+    "telephone": ["+359899130633", "+359895033777"],
+    "address": {
+      "@type": "PostalAddress",
+      "streetAddress": "ул. Васил Левски 242, Северна промишлена зона",
+      "addressLocality": "Пловдив",
+      "postalCode": "4000",
+      "addressCountry": "BG"
+    },
+    "openingHoursSpecification": [
+      {
+        "@type": "OpeningHoursSpecification",
+        "dayOfWeek": ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday"],
+        "opens": "09:00",
+        "closes": "17:00"
+      }
+    ],
+    "aggregateRating": {
+      "@type": "AggregateRating",
+      "ratingValue": "4.9",
+      "reviewCount": "31"
+    }
+  }
+  </script>
+
+  <style>
+    :root {
+      --bg: #ffffff;
+      --bg-soft: #fff7ed;
+      --bg-alt: #f8fafc;
+      --panel: rgba(255, 255, 255, 0.94);
+      --text: #111827;
+      --muted: #52525b;
+      --accent: #f97316;
+      --accent-2: #fb923c;
+      --accent-dark: #ea580c;
+      --accent-soft: #ffedd5;
+      --border: #e5e7eb;
+      --border-hot: rgba(249, 115, 22, 0.68);
+      --gold: #f59e0b;
+      --shadow: 0 12px 32px rgba(17, 24, 39, 0.06);
+      --shadow-hover: 0 26px 58px rgba(249, 115, 22, 0.24);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    body {
+      font-family: 'Inter', system-ui, -apple-system, sans-serif;
+      background-color: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+      overflow-x: hidden;
+      position: relative;
+    }
+
+    /* Animated particles canvas */
+    #particles-canvas {
+      position: fixed;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      pointer-events: none;
+      z-index: -2;
+    }
+
+    /* Animated subtle orange grid */
+    body::before {
+      content: "";
+      position: fixed;
+      inset: 0;
+      background-image:
+        linear-gradient(rgba(249, 115, 22, 0.05) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(249, 115, 22, 0.05) 1px, transparent 1px);
+      background-size: 46px 46px;
+      pointer-events: none;
+      z-index: -3;
+      animation: gridMove 16s linear infinite;
+      mask-image: radial-gradient(circle at 75% 20%, #000 18%, transparent 80%);
+    }
+
+    /* Mouse-following soft glow */
+    #cursor-glow {
+      position: fixed;
+      width: 460px;
+      height: 460px;
+      border-radius: 50%;
+      background: radial-gradient(circle, rgba(249, 115, 22, 0.16), transparent 65%);
+      pointer-events: none;
+      transform: translate(-50%, -50%);
+      z-index: -1;
+      transition: left 0.12s ease-out, top 0.12s ease-out;
+    }
+
+    /* Ambient floating orbs */
+    .orb {
+      position: fixed;
+      border-radius: 50%;
+      filter: blur(110px);
+      pointer-events: none;
+      z-index: -3;
+      opacity: 0.34;
+      animation: drift 10s ease-in-out infinite alternate;
+    }
+    .orb-1 { width: 480px; height: 480px; background: #fb923c; top: -120px; right: -120px; }
+    .orb-2 { width: 400px; height: 400px; background: #fdba74; bottom: 4%; left: -140px; animation-delay: -4s; }
+
+    @keyframes gridMove { from { background-position: 0 0; } to { background-position: 46px 46px; } }
+    @keyframes drift { from { transform: translate(0, 0) scale(1); } to { transform: translate(-45px, 35px) scale(1.15); } }
+    @keyframes pulseDot { 0%, 100% { box-shadow: 0 0 0 0 rgba(34, 197, 94, 0.8); } 50% { box-shadow: 0 0 0 10px rgba(34, 197, 94, 0); } }
+    @keyframes pulseBtn { 0%, 100% { box-shadow: 0 10px 24px rgba(249, 115, 22, 0.35), 0 0 0 0 rgba(249, 115, 22, 0.5); } 50% { box-shadow: 0 14px 34px rgba(249, 115, 22, 0.52), 0 0 0 14px rgba(249, 115, 22, 0); } }
+    @keyframes floatCard { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(0.5deg); } }
+    @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes fadeDown { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: translateY(0); } }
+    @keyframes blurIn { from { opacity: 0; filter: blur(12px); transform: translateY(20px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
+    @keyframes zoomPop { from { opacity: 0; transform: scale(0.88) translateY(26px); } to { opacity: 1; transform: scale(1) translateY(0); } }
+    @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
+    @keyframes marqueeReverse { from { transform: translateX(-50%); } to { transform: translateX(0); } }
+    @keyframes iconWiggle { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-10deg) scale(1.1); } 75% { transform: rotate(10deg) scale(1.1); } }
+    @keyframes borderSpin { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
+    @keyframes shineBar { from { left: -40%; } to { left: 120%; } }
+
+    h1, h2, h3, h4, .brand { font-family: 'Montserrat', system-ui, sans-serif; }
+    a { color: inherit; text-decoration: none; }
+    .container { max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+
+    /* Scroll progress bar */
+    #progress-bar {
+      position: fixed; top: 0; left: 0; height: 4px; width: 0%;
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--gold));
+      box-shadow: 0 0 16px rgba(249, 115, 22, 0.8);
+      z-index: 60; transition: width 0.08s linear;
+    }
+
+    /* Top bar */
+    .topbar { background: #111827; color: #f9fafb; font-size: 0.84rem; padding: 10px 0; animation: fadeDown 0.5s ease both; }
+    .topbar-inner { display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap; gap: 10px; }
+    .live-status { display: inline-flex; align-items: center; gap: 8px; }
+    .live-dot { width: 8px; height: 8px; border-radius: 50%; background: #22c55e; animation: pulseDot 1.8s infinite; }
+    .topbar-phones { display: flex; gap: 22px; flex-wrap: wrap; font-weight: 600; }
+    .topbar a { transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
+    .topbar a:hover { color: var(--accent-2); transform: scale(1.06); }
+
+    /* Header */
+    header {
+      position: sticky; top: 0; z-index: 30; backdrop-filter: blur(18px);
+      background: rgba(255, 255, 255, 0.92); border-bottom: 1px solid var(--border);
+      animation: fadeDown 0.6s ease both;
+    }
+    .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 18px; }
+    .brand { font-weight: 900; letter-spacing: -0.4px; font-size: 1.18rem; display: flex; align-items: center; gap: 12px; transition: transform 0.25s ease; }
+    .brand:hover { transform: scale(1.04); }
+    .brand-mark {
+      width: 38px; height: 38px; border-radius: 12px;
+      background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      color: #fff; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 0.95rem; font-weight: 900; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+    }
+    .brand:hover .brand-mark { animation: iconWiggle 0.55s ease; }
+
+    .nav-links { display: flex; gap: 26px; color: var(--muted); font-size: 0.92rem; font-weight: 600; }
+    .nav-links a { position: relative; transition: color 0.2s ease, transform 0.2s ease; }
+    .nav-links a::after {
+      content: ""; position: absolute; left: 0; bottom: -6px; width: 0%; height: 2.5px;
+      background: linear-gradient(90deg, var(--accent), var(--accent-dark)); transition: width 0.25s ease;
+    }
+    .nav-links a:hover { color: var(--accent-dark); transform: translateY(-2px); }
+    .nav-links a:hover::after { width: 100%; }
+
+    /* Buttons */
+    .btn {
+      position: relative; overflow: hidden; display: inline-flex; align-items: center; justify-content: center;
+      gap: 8px; padding: 14px 26px; border-radius: 12px; font-weight: 800; font-size: 0.94rem;
+      border: 1px solid transparent; cursor: pointer; will-change: transform;
+      transition: transform 0.18s ease-out, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+    }
+    .btn::after {
+      content: ""; position: absolute; top: 0; left: -120%; width: 60%; height: 100%;
+      background: linear-gradient(120deg, transparent, rgba(255, 255, 255, 0.6), transparent);
+      transform: skewX(-20deg); transition: left 0.5s ease;
+    }
+    .btn:hover::after { left: 140%; }
+    .btn:active { transform: scale(0.95) !important; }
+    .btn-primary { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; box-shadow: 0 10px 24px rgba(249, 115, 22, 0.34); }
+    .btn-primary:hover { box-shadow: 0 16px 36px rgba(249, 115, 22, 0.52); }
+    .btn-pulse { animation: pulseBtn 2.4s infinite; }
+    .btn-ghost { background: #fff; border-color: var(--border); color: var(--text); }
+    .btn-ghost:hover { border-color: var(--accent); color: var(--accent-dark); background: var(--bg-soft); }
+    .btn-sm { padding: 10px 20px; font-size: 0.88rem; border-radius: 10px; }
+
+    /* Hero */
+    .hero { padding: 88px 0 68px; display: grid; grid-template-columns: 1.24fr 0.96fr; gap: 46px; align-items: center; }
+    .badge {
+      display: inline-flex; align-items: center; gap: 8px; padding: 8px 16px; border-radius: 999px;
+      background: var(--accent-soft); border: 1px solid rgba(249, 115, 22, 0.4); color: var(--accent-dark);
+      font-size: 0.85rem; font-weight: 700; margin-bottom: 22px; animation: zoomPop 0.6s ease both;
+    }
+    h1 { font-size: clamp(2.45rem, 4.8vw, 4rem); line-height: 1.07; letter-spacing: -0.035em; margin-bottom: 22px; font-weight: 900; animation: blurIn 0.85s cubic-bezier(0.22, 1, 0.36, 1) both; }
+    .grad-text {
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--gold), var(--accent-dark));
+      background-size: 250% auto; -webkit-background-clip: text; background-clip: text; color: transparent;
+      animation: gradientShift 3.2s linear infinite;
+    }
+    .hero p { color: var(--muted); font-size: 1.08rem; max-width: 56ch; animation: blurIn 0.9s cubic-bezier(0.22, 1, 0.36, 1) 0.12s both; }
+    .hero-pills { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; animation: blurIn 0.9s ease 0.18s both; }
+    .pill { padding: 6px 12px; border-radius: 999px; background: #fff; border: 1px solid var(--border); font-size: 0.82rem; font-weight: 600; color: var(--text); transition: transform 0.2s ease, border-color 0.2s ease, color 0.2s ease; }
+    .pill:hover { transform: translateY(-2px); border-color: var(--accent); color: var(--accent-dark); }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 14px; margin-top: 28px; animation: blurIn 0.9s ease 0.24s both; }
+    .hero-phones { display: flex; flex-wrap: wrap; gap: 30px; margin-top: 28px; padding-top: 22px; border-top: 1px solid var(--border); animation: blurIn 0.9s ease 0.34s both; }
+    .phone-chip { display: flex; flex-direction: column; }
+    .phone-chip span { color: var(--muted); font-size: 0.8rem; font-weight: 600; margin-bottom: 3px; }
+    .phone-chip a { font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 1.15rem; color: var(--text); transition: color 0.2s ease, transform 0.2s ease; display: inline-block; }
+    .phone-chip a:hover { color: var(--accent-dark); transform: translateX(4px) scale(1.04); }
+
+    /* Cards with 3D tilt & spotlight */
+    .card {
+      background: var(--panel); backdrop-filter: blur(10px); border: 1px solid var(--border);
+      border-radius: 22px; padding: 28px; box-shadow: var(--shadow); position: relative; overflow: hidden;
+      transform-style: preserve-3d; will-change: transform;
+      transition: transform 0.2s ease-out, border-color 0.28s ease, box-shadow 0.28s ease;
+    }
+    .card::before {
+      content: ""; position: absolute; inset: 0;
+      background: radial-gradient(280px circle at var(--mx, 80%) var(--my, 20%), rgba(249, 115, 22, 0.18), transparent 70%);
+      opacity: 0; transition: opacity 0.25s ease; pointer-events: none;
+    }
+    .card:hover { border-color: var(--border-hot); box-shadow: var(--shadow-hover); }
+    .card:hover::before { opacity: 1; }
+
+    .hero-panel-wrap {
+      padding: 2px; border-radius: 24px;
+      background: linear-gradient(120deg, #f97316, #fbbf24, #ffffff, #ea580c);
+      background-size: 300% 300%;
+      animation: borderSpin 5s ease infinite, zoomPop 0.85s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both, floatCard 5.2s ease-in-out 1s infinite;
+      box-shadow: 0 22px 48px rgba(249, 115, 22, 0.22);
+    }
+    .hero-panel-wrap:hover { animation-play-state: paused; }
+    .hero-panel { background: linear-gradient(180deg, #ffffff 0%, #fff7ed 100%); border: none; border-radius: 22px; box-shadow: none; }
+
+    .stats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 14px; margin-top: 22px; }
+    .stat { background: #fff; border: 1px solid var(--border); border-radius: 14px; padding: 18px; transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, box-shadow 0.25s ease; }
+    .stat:hover { transform: translateY(-5px) scale(1.05); border-color: var(--border-hot); box-shadow: 0 12px 24px rgba(249, 115, 22, 0.16); }
+    .stat strong { display: block; font-size: 1.15rem; color: var(--text); font-family: 'Montserrat', sans-serif; font-weight: 800; }
+    .stat span { color: var(--muted); font-size: 0.84rem; }
+
+    /* Highlight strip */
+    .highlight-strip {
+      background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--accent-2), var(--accent-dark));
+      background-size: 220% auto; animation: gradientShift 4.5s linear infinite;
+      color: #fff; padding: 36px 0; box-shadow: 0 12px 34px rgba(249, 115, 22, 0.28);
+    }
+    .strip-grid { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; text-align: center; }
+    .strip-item { transition: transform 0.28s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    .strip-item:hover { transform: scale(1.12); }
+    .strip-item strong { display: block; font-family: 'Montserrat', sans-serif; font-size: 2.1rem; font-weight: 900; line-height: 1.12; }
+    .strip-item span { font-size: 0.92rem; opacity: 0.95; }
+
+    /* Marquee */
+    .marquee-wrap { background: #111827; color: #ffedd5; overflow: hidden; padding: 13px 0; white-space: nowrap; border-bottom: 2px solid var(--accent); }
+    .marquee-track { display: inline-block; animation: marquee 18s linear infinite; font-family: 'Montserrat', sans-serif; font-weight: 700; font-size: 0.88rem; letter-spacing: 0.08em; text-transform: uppercase; }
+    .marquee-track.reverse { animation: marqueeReverse 22s linear infinite; }
+    .marquee-wrap:hover .marquee-track { animation-play-state: paused; }
+    .marquee-track span { margin: 0 28px; }
+
+    /* Sections */
+    section { padding: 76px 0; }
+    .section-alt { background: rgba(248, 250, 252, 0.85); border-top: 1px solid var(--border); border-bottom: 1px solid var(--border); }
+    .section-kicker { display: inline-block; color: var(--accent-dark); font-weight: 800; font-size: 0.78rem; text-transform: uppercase; letter-spacing: 0.12em; margin-bottom: 8px; }
+    .section-title { font-size: clamp(1.85rem, 3.1vw, 2.45rem); margin-bottom: 10px; letter-spacing: -0.025em; font-weight: 900; }
+    .section-sub { color: var(--muted); margin-bottom: 38px; max-width: 66ch; font-size: 1.03rem; }
+
+    .grid-2 { display: grid; grid-template-columns: repeat(2, 1fr); gap: 24px; }
+    .grid-3 { display: grid; grid-template-columns: repeat(3, 1fr); gap: 22px; }
+    .grid-4 { display: grid; grid-template-columns: repeat(4, 1fr); gap: 20px; }
+
+    .service-icon {
+      width: 50px; height: 50px; border-radius: 14px; background: var(--accent-soft);
+      border: 1px solid rgba(249, 115, 22, 0.28); color: var(--accent-dark);
+      display: inline-flex; align-items: center; justify-content: center;
+      font-weight: 900; margin-bottom: 18px; font-family: 'Montserrat', sans-serif; font-size: 1rem;
+    }
+    .card:hover .service-icon { background: linear-gradient(135deg, var(--accent), var(--accent-dark)); color: #fff; box-shadow: 0 10px 22px rgba(249, 115, 22, 0.42); animation: iconWiggle 0.55s ease; }
+
+    .card h3 { font-size: 1.17rem; margin-bottom: 8px; font-weight: 800; }
+    .muted { color: var(--muted); font-size: 0.94rem; }
+
+    .detail-list { list-style: none; margin-top: 14px; display: grid; gap: 6px; font-size: 0.88rem; color: var(--text); }
+    .detail-list li { display: flex; align-items: center; gap: 8px; }
+    .detail-list li::before { content: "✓"; color: var(--accent-dark); font-weight: 900; }
+
+    /* Animated Performance Bars */
+    .meter-group { display: grid; gap: 18px; }
+    .meter-head { display: flex; justify-content: space-between; font-weight: 700; font-size: 0.94rem; margin-bottom: 8px; }
+    .meter-val { color: var(--accent-dark); font-family: 'Montserrat', sans-serif; }
+    .meter-track { height: 12px; background: #e5e7eb; border-radius: 999px; overflow: hidden; position: relative; }
+    .meter-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, var(--accent-dark), var(--accent), var(--gold)); position: relative; overflow: hidden; transition: width 1.4s cubic-bezier(0.22, 1, 0.36, 1); }
+    .meter-fill::after { content: ""; position: absolute; top: 0; left: -40%; width: 35%; height: 100%; background: linear-gradient(90deg, transparent, rgba(255,255,255,0.65), transparent); animation: shineBar 2.2s infinite; }
+
+    /* Brand search & chips */
+    .brand-search-wrap { max-width: 420px; margin: 0 auto 26px; }
+    .brand-search {
+      width: 100%; padding: 14px 20px; border-radius: 999px; border: 1px solid var(--border);
+      font-family: 'Inter', sans-serif; font-size: 0.95rem; outline: none; background: #fff;
+      box-shadow: var(--shadow); transition: border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .brand-search:focus { border-color: var(--accent); box-shadow: 0 0 0 4px rgba(249, 115, 22, 0.14); }
+    .brands-grid { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; }
+    .brand-chip {
+      padding: 12px 22px; border-radius: 14px; background: #fff; border: 1px solid var(--border);
+      font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.92rem; color: var(--text);
+      box-shadow: var(--shadow); transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), border-color 0.25s ease, color 0.25s ease, box-shadow 0.25s ease;
+    }
+    .brand-chip:hover { transform: translateY(-5px) scale(1.06); border-color: var(--accent); color: var(--accent-dark); box-shadow: 0 14px 28px rgba(249, 115, 22, 0.2); }
+    .brand-chip.hidden { display: none; }
+
+    /* Steps */
+    .step-num { font-family: 'Montserrat', sans-serif; font-weight: 900; font-size: 2.45rem; color: rgba(249, 115, 22, 0.25); line-height: 1; margin-bottom: 12px; transition: color 0.25s ease, transform 0.3s cubic-bezier(0.34, 1.56, 0.64, 1); display: inline-block; }
+    .card:hover .step-num { color: var(--accent); transform: scale(1.18) rotate(-4deg); }
+
+    /* Reviews */
+    .review-top { display: flex; justify-content: space-between; align-items: center; margin-bottom: 14px; font-size: 0.95rem; }
+    .stars { color: var(--gold); letter-spacing: 1.5px; font-size: 1rem; }
+
+    /* FAQ */
+    .faq-list { display: grid; gap: 13px; max-width: 850px; }
+    details { background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 21px 25px; transition: border-color 0.22s ease, box-shadow 0.22s ease, transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1); }
+    details:hover { border-color: var(--border-hot); transform: translateX(10px); }
+    details[open] { border-color: var(--accent); box-shadow: 0 12px 28px rgba(249, 115, 22, 0.16); }
+    summary { font-family: 'Montserrat', sans-serif; font-weight: 700; cursor: pointer; list-style: none; display: flex; justify-content: space-between; align-items: center; gap: 12px; }
+    summary::-webkit-details-marker { display: none; }
+    summary::after { content: "+"; color: var(--accent-dark); font-size: 1.45rem; font-weight: 700; transition: transform 0.25s ease; }
+    details[open] summary::after { content: "−"; transform: rotate(180deg); }
+    details p { margin-top: 12px; color: var(--muted); font-size: 0.95rem; animation: fadeDown 0.3s ease both; }
+
+    /* Footer */
+    footer { background: #111827; color: #9ca3af; padding: 56px 0 34px; font-size: 0.92rem; }
+    .footer-grid { display: grid; grid-template-columns: 1.5fr 1fr 1fr 1fr; gap: 32px; margin-bottom: 30px; }
+    footer h4 { color: #fff; margin-bottom: 14px; font-size: 1rem; }
+    footer p { margin-bottom: 6px; }
+    footer a, .footer-link-btn { transition: color 0.2s ease, transform 0.2s ease; display: inline-block; background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
+    footer a:hover, .footer-link-btn:hover { color: var(--accent-2); transform: translateX(4px); }
+    .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 20px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
+
+    /* Privacy Modal */
+    .modal-overlay {
+      position: fixed; inset: 0; background: rgba(17, 24, 39, 0.72); backdrop-filter: blur(6px);
+      display: none; align-items: center; justify-content: center; padding: 20px; z-index: 100;
+    }
+    .modal-overlay.open { display: flex; }
+    .modal-box {
+      background: #fff; color: var(--text); max-width: 620px; width: 100%; max-height: 82vh;
+      overflow-y: auto; border-radius: 22px; padding: 30px; box-shadow: 0 25px 60px rgba(0,0,0,0.35);
+      animation: zoomPop 0.28s ease both;
+    }
+    .modal-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 16px; }
+    .modal-close { background: var(--accent-soft); color: var(--accent-dark); border: none; width: 34px; height: 34px; border-radius: 50%; font-size: 1.2rem; font-weight: 800; cursor: pointer; }
+    .modal-box p { font-size: 0.93rem; color: var(--muted); margin-bottom: 12px; }
+
+    /* Floating action buttons */
+    .fab-group { position: fixed; right: 22px; bottom: 22px; display: flex; flex-direction: column; gap: 12px; z-index: 50; }
+    .fab {
+      width: 52px; height: 52px; border-radius: 50%; display: inline-flex; align-items: center; justify-content: center;
+      font-size: 1.25rem; color: #fff; background: linear-gradient(135deg, var(--accent), var(--accent-dark));
+      box-shadow: 0 10px 24px rgba(249, 115, 22, 0.45); cursor: pointer; border: none;
+      transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.25s ease, opacity 0.25s ease;
+    }
+    .fab:hover { transform: scale(1.14) rotate(-6deg); box-shadow: 0 14px 32px rgba(249, 115, 22, 0.6); }
+    .fab-top { background: #111827; box-shadow: 0 10px 24px rgba(17, 24, 39, 0.35); opacity: 0; pointer-events: none; }
+    .fab-top.show { opacity: 1; pointer-events: auto; }
+
+    /* Scroll reveal */
+    .reveal { opacity: 0; transform: translateY(40px) scale(0.95); filter: blur(4px); transition: opacity 0.72s cubic-bezier(0.22, 1, 0.36, 1), transform 0.72s cubic-bezier(0.22, 1, 0.36, 1), filter 0.72s ease; }
+    .reveal.visible { opacity: 1; transform: translateY(0) scale(1); filter: blur(0); }
+    .delay-1 { transition-delay: 0.08s; }
+    .delay-2 { transition-delay: 0.16s; }
+    .delay-3 { transition-delay: 0.24s; }
+    .delay-4 { transition-delay: 0.32s; }
+
+    @media (max-width: 960px) {
+      .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+      .nav-links { display: none; }
+      #cursor-glow { display: none; }
+    }
+    @media (max-width: 640px) {
+      .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid { grid-template-columns: 1fr; }
+      .topbar { display: none; }
+    }
+  </style>
+</head>
+<body>
+  <canvas id="particles-canvas"></canvas>
+  <div id="cursor-glow"></div>
+  <div class="orb orb-1"></div>
+  <div class="orb orb-2"></div>
+  <div id="progress-bar"></div>
+
+  <div class="topbar">
+    <div class="container topbar-inner">
+      <span class="live-status">
+        <span class="live-dot"></span>
+        Северна промишлена зона, ул. „Васил Левски“ 242, Пловдив · Пон – Пет: 09:00 – 17:00 ч.
+      </span>
+      <div class="topbar-phones">
+        <a href="tel:0899130633">☎ 089 913 0633</a>
+        <a href="tel:0895033777">☎ 089 503 3777</a>
+      </div>
+    </div>
+  </div>
+
+  <header>
+    <div class="container nav">
+      <a class="brand" href="#">
+        <span class="brand-mark">DT</span>
+        <span>Djigit Tuning Plovdiv</span>
+      </a>
+      <nav class="nav-links">
+        <a href="#services">Услуги</a>
+        <a href="#performance">Ефект</a>
+        <a href="#brands">Марки</a>
+        <a href="#process">Процес</a>
+        <a href="#reviews">Отзиви</a>
+        <a href="#faq">Въпроси</a>
+      </nav>
+      <a class="btn btn-primary btn-sm magnetic" href="https://www.google.com/maps/search/?api=1&query=5PPR%2BQ4+Plovdiv" target="_blank" rel="noopener">Упътвания</a>
+    </div>
+  </header>
+
+  <main>
+    <section class="hero container">
+      <div>
+        <div class="badge">⚡ 4,9 от 31 отзива · Автомобилен сервиз в Пловдив</div>
+        <h1>Прецизен софтуерен <span class="grad-text">тунинг и диагностика</span>.</h1>
+        <p>
+          Специализиран автомобилен сервиз в Северна промишлена зона, Пловдив.
+          Модерна диагностика, сигурни софтуерни решения, архивиране на оригиналния файл и коректно отношение към всеки автомобил.
+        </p>
+        <div class="hero-pills">
+          <span class="pill">Stage 1 тунинг</span>
+          <span class="pill">DPF / EGR решения</span>
+          <span class="pill">ECU / DTC диагностика</span>
+          <span class="pill">100% архив на файла</span>
+        </div>
+        <div class="hero-actions">
+          <a class="btn btn-primary btn-pulse magnetic" href="#services">Разгледай услугите</a>
+          <a class="btn btn-ghost magnetic" href="https://www.google.com/maps/search/?api=1&query=5PPR%2BQ4+Plovdiv" target="_blank" rel="noopener">Отвори в Google Maps</a>
+        </div>
+        <div class="hero-phones">
+          <div class="phone-chip">
+            <span>Телефон 1</span>
+            <a href="tel:0899130633">089 913 0633</a>
+          </div>
+          <div class="phone-chip">
+            <span>Телефон 2</span>
+            <a href="tel:0895033777">089 503 3777</a>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-panel-wrap">
+        <div class="card hero-panel tilt-card">
+          <h3 style="font-size:1.22rem; margin-bottom:6px;">Защо Djigit Tuning Plovdiv</h3>
+          <p class="muted">Фокус върху качеството на софтуера, безопасността на двигателя и бързото обслужване в рамките на деня.</p>
+          <div class="stats">
+            <div class="stat">
+              <strong>4,9 / 5</strong>
+              <span>Средна оценка от 31 отзива</span>
+            </div>
+            <div class="stat">
+              <strong>09:00 – 17:00</strong>
+              <span>Понеделник – Петък</span>
+            </div>
+            <div class="stat">
+              <strong>ECU / DTC</strong>
+              <span>Професионална диагностика</span>
+            </div>
+            <div class="stat">
+              <strong>5PPR+Q4</strong>
+              <span>Локация в Пловдив</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <div class="highlight-strip reveal" id="counters-strip">
+      <div class="container strip-grid">
+        <div class="strip-item">
+          <strong class="counter" data-target="4.9" data-decimals="1" data-suffix="★">0</strong>
+          <span>Оценка от клиенти</span>
+        </div>
+        <div class="strip-item">
+          <strong class="counter" data-target="31" data-decimals="0" data-suffix="">0</strong>
+          <span>Споделени отзива</span>
+        </div>
+        <div class="strip-item">
+          <strong class="counter" data-target="100" data-decimals="0" data-suffix="%">0</strong>
+          <span>Архив на оригиналния файл</span>
+        </div>
+        <div class="strip-item">
+          <strong>1 ден</strong>
+          <span>Обичайно изпълнение</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track">
+        <span>⚡ ЧИП ТУНИНГ (STAGE 1)</span><span>•</span>
+        <span>💻 КОМПЮТЪРНА ДИАГНОСТИКА</span><span>•</span>
+        <span>🛠 СОФТУЕРНИ РЕШЕНИЯ DPF / EGR</span><span>•</span>
+        <span>🔍 АНАЛИЗ НА ГРЕШКИ (DTC)</span><span>•</span>
+        <span>💾 АРХИВИРАНЕ НА ОРИГИНАЛНИЯ ФАЙЛ</span><span>•</span>
+        <span>⚡ ЧИП ТУНИНГ (STAGE 1)</span><span>•</span>
+        <span>💻 КОМПЮТЪРНА ДИАГНОСТИКА</span><span>•</span>
+        <span>🛠 СОФТУЕРНИ РЕШЕНИЯ DPF / EGR</span><span>•</span>
+        <span>🔍 АНАЛИЗ НА ГРЕШКИ (DTC)</span><span>•</span>
+        <span>💾 АРХИВИРАНЕ НА ОРИГИНАЛНИЯ ФАЙЛ</span><span>•</span>
+      </div>
+    </div>
+
+    <section id="services" class="container">
+      <div class="reveal">
+        <span class="section-kicker">Какво предлагаме</span>
+        <h2 class="section-title">Основни услуги</h2>
+        <p class="section-sub">Индивидуален подход според марката, двигателя и управляващия блок (ECU) на автомобила.</p>
+      </div>
+      <div class="grid-3">
+        <div class="card tilt-card reveal delay-1">
+          <div class="service-icon">01</div>
+          <h3>Чип тунинг (Stage 1)</h3>
+          <p class="muted">Фина калибрация на горивни и турбо карти за по-добра динамика, еластичност и реакция на автомобила.</p>
+          <ul class="detail-list">
+            <li>Повече мощност и въртящ момент</li>
+            <li>Индивидуален файл за конкретния мотор</li>
+            <li>Безопасни заводски граници</li>
+          </ul>
+        </div>
+        <div class="card tilt-card reveal delay-2">
+          <div class="service-icon">02</div>
+          <h3>Софтуерни решения</h3>
+          <p class="muted">Професионална работа по управляващи блокове, решения за DPF / EGR по заявка и отстраняване на грешки.</p>
+          <ul class="detail-list">
+            <li>Премахване на софтуерни конфликти</li>
+            <li>Решения за DPF / EGR / AdBlue</li>
+            <li>Работа с повечето ECU модули</li>
+          </ul>
+        </div>
+        <div class="card tilt-card reveal delay-3">
+          <div class="service-icon">03</div>
+          <h3>Компютърна диагностика</h3>
+          <p class="muted">Детайлно четене на модули, анализ на живи данни и точна оценка на състоянието преди всяка намеса.</p>
+          <ul class="detail-list">
+            <li>Четене и изтриване на грешки</li>
+            <li>Проверка на дюзи и турбо в реално време</li>
+            <li>Анализ на сензори и модули</li>
+          </ul>
+        </div>
+        <div class="card tilt-card reveal delay-1">
+          <div class="service-icon">04</div>
+          <h3>Анализ на грешки (DTC)</h3>
+          <p class="muted">Бързо и точно откриване на причината за светнали индикации и трайно решаване на проблема.</p>
+          <ul class="detail-list">
+            <li>Локализиране на реалния дефект</li>
+            <li>Без излишна смяна на части</li>
+            <li>Контролно четене след работа</li>
+          </ul>
+        </div>
+        <div class="card tilt-card reveal delay-2">
+          <div class="service-icon">05</div>
+          <h3>Архивиране на софтуера</h3>
+          <p class="muted">Преди всяка модификация оригиналният файл се запазва безопасно като резервно копие.</p>
+          <ul class="detail-list">
+            <li>100% запазен заводски файл</li>
+            <li>Възможност за пълно връщане</li>
+            <li>Сигурност при бъдещи прегледи</li>
+          </ul>
+        </div>
+        <div class="card tilt-card reveal delay-3">
+          <div class="service-icon">06</div>
+          <h3>Техническа консултация</h3>
+          <p class="muted">Честна оценка на състоянието и препоръки за оптимална поддръжка и работа на двигателя.</p>
+          <ul class="detail-list">
+            <li>Ясен план преди да започнем</li>
+            <li>Реалистични очаквания</li>
+            <li>Съвети за по-дълъг живот на мотора</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <section id="performance" class="section-alt">
+      <div class="container">
+        <div class="grid-2" style="align-items:center;">
+          <div class="reveal">
+            <span class="section-kicker">Реален резултат</span>
+            <h2 class="section-title">Какво да очакваш от Stage 1</h2>
+            <p class="section-sub">Стойностите варират според конкретния двигател, но целта винаги е по-добра динамика при запазена надеждност.</p>
+            <div class="meter-group" id="meters">
+              <div>
+                <div class="meter-head"><span>Мощност и тяга (HP / Nm)</span><span class="meter-val">+15% до +25%</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="82%"></div></div>
+              </div>
+              <div>
+                <div class="meter-head"><span>Реакция на педала на газта</span><span class="meter-val">По-бърза и плавна</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="90%"></div></div>
+              </div>
+              <div>
+                <div class="meter-head"><span>Комфорт при изпреварване</span><span class="meter-val">Осезаем прираст</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="88%"></div></div>
+              </div>
+              <div>
+                <div class="meter-head"><span>Сигурност (запазен оригинал)</span><span class="meter-val">100%</span></div>
+                <div class="meter-track"><div class="meter-fill" data-width="100%"></div></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="card tilt-card reveal delay-1">
+            <h3 style="font-size:1.3rem; margin-bottom:10px;">Бърза проверка преди записване</h3>
+            <p class="muted" style="margin-bottom:16px;">За да получиш най-точната оферта по телефона, подготви тези 3 неща:</p>
+            <ul class="detail-list" style="font-size:0.95rem; gap:10px;">
+              <li>Марка, модел и година на производство</li>
+              <li>Обем на двигателя и заводска мощност (к.с.)</li>
+              <li>Каква е целта: Stage 1, диагностика или DPF/EGR</li>
+            </ul>
+            <div style="margin-top:22px; display:flex; flex-wrap:wrap; gap:10px;">
+              <a class="btn btn-primary btn-sm magnetic" href="tel:0899130633">☎ Обади се: 089 913 0633</a>
+              <a class="btn btn-ghost btn-sm magnetic" href="tel:0895033777">089 503 3777</a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="brands" class="container">
+      <div class="reveal" style="text-align:center;">
+        <span class="section-kicker">Широка съвместимост</span>
+        <h2 class="section-title">Марки, с които работим</h2>
+        <p class="section-sub" style="margin-inline:auto;">Обслужваме над 35 европейски, японски, корейски и американски марки бензинови и дизелови автомобили.</p>
+      </div>
+      <div class="brand-search-wrap reveal delay-1">
+        <input type="text" id="brandSearch" class="brand-search" placeholder="🔎 Потърси марка (напр. BMW, Audi, VW)..." aria-label="Търси автомобилна марка" />
+      </div>
+      <div class="brands-grid reveal delay-1" id="brandsGrid">
+        <span class="brand-chip">Audi</span><span class="brand-chip">BMW</span>
+        <span class="brand-chip">Mercedes-Benz</span><span class="brand-chip">Volkswagen</span>
+        <span class="brand-chip">Skoda</span><span class="brand-chip">Seat</span>
+        <span class="brand-chip">Cupra</span><span class="brand-chip">Porsche</span>
+        <span class="brand-chip">Opel</span><span class="brand-chip">Ford</span>
+        <span class="brand-chip">Peugeot</span><span class="brand-chip">Citroën</span>
+        <span class="brand-chip">DS Automobiles</span><span class="brand-chip">Renault</span>
+        <span class="brand-chip">Dacia</span><span class="brand-chip">Fiat</span>
+        <span class="brand-chip">Alfa Romeo</span><span class="brand-chip">Lancia</span>
+        <span class="brand-chip">Jeep</span><span class="brand-chip">Land Rover</span>
+        <span class="brand-chip">Range Rover</span><span class="brand-chip">Jaguar</span>
+        <span class="brand-chip">Mini</span><span class="brand-chip">Volvo</span>
+        <span class="brand-chip">Toyota</span><span class="brand-chip">Lexus</span>
+        <span class="brand-chip">Honda</span><span class="brand-chip">Nissan</span>
+        <span class="brand-chip">Mazda</span><span class="brand-chip">Mitsubishi</span>
+        <span class="brand-chip">Subaru</span><span class="brand-chip">Suzuki</span>
+        <span class="brand-chip">Hyundai</span><span class="brand-chip">Kia</span>
+        <span class="brand-chip">SsangYong</span><span class="brand-chip">Chevrolet</span>
+        <span class="brand-chip">Dodge</span><span class="brand-chip">Chrysler</span>
+        <span class="brand-chip">Iveco</span><span class="brand-chip">И много други…</span>
+      </div>
+    </section>
+
+    <section id="process" class="section-alt">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-kicker">Работен процес</span>
+          <h2 class="section-title">Как протича работата</h2>
+          <p class="section-sub">Ясни стъпки, прецизна проверка и без излишно губене на време.</p>
+        </div>
+        <div class="grid-4">
+          <div class="card tilt-card reveal delay-1">
+            <div class="step-num">01</div>
+            <h3>Първоначален оглед</h3>
+            <p class="muted">Обсъждаме автомобила, симптомите и целите, след което насрочваме удобен час.</p>
+          </div>
+          <div class="card tilt-card reveal delay-2">
+            <div class="step-num">02</div>
+            <h3>Пълна диагностика</h3>
+            <p class="muted">Проверяваме електронните системи и живите данни, за да сме сигурни в изправността.</p>
+          </div>
+          <div class="card tilt-card reveal delay-3">
+            <div class="step-num">03</div>
+            <h3>Софтуерна настройка</h3>
+            <p class="muted">Запазваме оригиналния файл и извършваме точната калибрация за вашия модел.</p>
+          </div>
+          <div class="card tilt-card reveal delay-4">
+            <div class="step-num">04</div>
+            <h3>Финален тест</h3>
+            <p class="muted">Правим контролно четене за грешки и предаваме автомобила напълно готов.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="reviews" class="container">
+      <div class="reveal">
+        <span class="section-kicker">Обратна връзка</span>
+        <h2 class="section-title">Отзиви от клиенти</h2>
+        <p class="section-sub">Рейтинг 4,9 от 31 отзива в споделените данни.</p>
+      </div>
+      <div class="grid-3">
+        <article class="card tilt-card reveal delay-1">
+          <div class="review-top"><strong>Rob · Местен гид</strong><span class="stars">★★★★★</span></div>
+          <p class="muted">„Супер работа, махна ми момчето ДПФ-а, премахна егер клапата и грешката от двигателя с правилния софтуер на нормална цена и за отрицателно време.“</p>
+        </article>
+        <article class="card tilt-card reveal delay-2">
+          <div class="review-top"><strong>Емилия Войнова</strong><span class="stars">★★★★★</span></div>
+          <p class="muted">„Искам да изкажа огромна благодарност към Djigit Tuning Plovdiv за професионалната работа и страхотното отношение!“</p>
+        </article>
+        <article class="card tilt-card reveal delay-3">
+          <div class="review-top"><strong>Vasil Smilov</strong><span class="stars">★★★★★</span></div>
+          <p class="muted">„Огромна похвала за Атанас от Djigit Tuning Plovdiv! Искам да изразя искрените си благодарности за коректността и работата.“</p>
+        </article>
+      </div>
+    </section>
+
+    <div class="marquee-wrap">
+      <div class="marquee-track reverse">
+        <span>📍 ПЛОВДИВ · СЕВЕРНА ПРОМИШЛЕНА ЗОНА</span><span>•</span>
+        <span>🕒 ПОН – ПЕТ: 09:00 – 17:00 Ч.</span><span>•</span>
+        <span>☎ 089 913 0633</span><span>•</span><span>☎ 089 503 3777</span><span>•</span>
+        <span>📍 ПЛОВДИВ · СЕВЕРНА ПРОМИШЛЕНА ЗОНА</span><span>•</span>
+        <span>🕒 ПОН – ПЕТ: 09:00 – 17:00 Ч.</span><span>•</span>
+        <span>☎ 089 913 0633</span><span>•</span><span>☎ 089 503 3777</span><span>•</span>
+      </div>
+    </div>
+
+    <section id="faq" class="section-alt">
+      <div class="container">
+        <div class="reveal">
+          <span class="section-kicker">Информация</span>
+          <h2 class="section-title">Често задавани въпроси</h2>
+          <p class="section-sub">Кратки отговори на най-важните въпроси за работата на сервиза.</p>
+        </div>
+        <div class="faq-list reveal delay-1">
+          <details>
+            <summary>Колко време отнема диагностиката и софтуерната работа?</summary>
+            <p>В повечето случаи целият процес се извършва в рамките на същия ден, след предварителна уговорка.</p>
+          </details>
+          <details>
+            <summary>Какво е работното време на сервиза?</summary>
+            <p>Работим от <strong>понеделник до петък от 09:00 до 17:00 ч.</strong></p>
+          </details>
+          <details>
+            <summary>Запазва ли се оригиналният софтуер на автомобила?</summary>
+            <p>Да, преди всяка промяна оригиналният файл се архивира за пълна сигурност и възможност за връщане.</p>
+          </details>
+          <details>
+            <summary>Къде се намира Djigit Tuning Plovdiv?</summary>
+            <p>В Северна промишлена зона, ул. „Васил Левски“ 242, 4000 Пловдив (код за карта: 5PPR+Q4 Пловдив).</p>
+          </details>
+          <details>
+            <summary>На кои телефони може да се свърже човек със сервиза?</summary>
+            <p>Телефоните за връзка са <strong>089 913 0633</strong> и <strong>089 503 3777</strong>.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <h4>Djigit Tuning Plovdiv</h4>
+          <p>Автомобилен сервиз, диагностика и софтуерни решения в Северна промишлена зона, Пловдив.</p>
+          <p style="margin-top:8px;">ул. „Васил Левски“ 242, 4000 Пловдив</p>
+        </div>
+        <div>
+          <h4>Навигация</h4>
+          <p><a href="#services">Услуги</a></p>
+          <p><a href="#performance">Ефект Stage 1</a></p>
+          <p><a href="#brands">Марки</a></p>
+          <p><a href="#process">Работен процес</a></p>
+          <p><a href="#reviews">Отзиви</a></p>
+          <p><a href="#faq">Въпроси</a></p>
+        </div>
+        <div>
+          <h4>Работно време</h4>
+          <p>Понеделник – Петък</p>
+          <p style="color:#fff; font-weight:700;">09:00 – 17:00 ч.</p>
+          <p style="margin-top:8px;">Събота и Неделя: Почивни дни</p>
+        </div>
+        <div>
+          <h4>Телефони</h4>
+          <p><a href="tel:0899130633">089 913 0633</a></p>
+          <p><a href="tel:0895033777">089 503 3777</a></p>
+          <p style="margin-top:8px;">Код за карта: 5PPR+Q4 Пловдив</p>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <span>© 2026 Djigit Tuning Plovdiv</span>
+        <button class="footer-link-btn" id="openPrivacy">Политика за поверителност и условия</button>
+        <span>Пон – Пет: 09:00 – 17:00 ч.</span>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Privacy Modal -->
+  <div class="modal-overlay" id="privacyModal" role="dialog" aria-modal="true" aria-labelledby="privacyTitle">
+    <div class="modal-box">
+      <div class="modal-head">
+        <h3 id="privacyTitle">Политика за поверителност и информация</h3>
+        <button class="modal-close" id="closePrivacy" aria-label="Затвори">×</button>
+      </div>
+      <p><strong>1. Обща информация:</strong> Този сайт представя информационно услугите на автомобилен сервиз <strong>Djigit Tuning Plovdiv</strong> (гр. Пловдив, Северна промишлена зона, ул. „Васил Левски“ 242).</p>
+      <p><strong>2. Лични данни (GDPR):</strong> Сайтът няма регистрация, контактна форма или платежна система и не събира лични данни директно през форми. При обаждане на посочените телефони (089 913 0633 / 089 503 3777) предоставената информация се използва единствено за уговорка на час и консултация.</p>
+      <p><strong>3. Външни услуги:</strong> Сайтът зарежда шрифтове от Google Fonts и съдържа линкове към Google Maps. Тези услуги могат да обработват технически данни (като IP адрес) съгласно собствените си политики.</p>
+      <p><strong>4. Условия за услугите:</strong> Конкретните параметри, цени и срокове се уточняват индивидуално след диагностика на автомобила.</p>
+    </div>
+  </div>
+
+  <div class="fab-group">
+    <a class="fab" href="tel:0899130633" title="Обади се">☎</a>
+    <button class="fab fab-top" id="back-to-top" title="Нагоре" aria-label="Нагоре">↑</button>
+  </div>
+
+  <script>
+    // Floating orange particles background
+    const canvas = document.getElementById("particles-canvas");
+    const ctx = canvas.getContext("2d");
+    let width = (canvas.width = window.innerWidth);
+    let height = (canvas.height = window.innerHeight);
+
+    window.addEventListener("resize", () => {
+      width = canvas.width = window.innerWidth;
+      height = canvas.height = window.innerHeight;
+    });
+
+    const particles = Array.from({ length: 44 }, () => ({
+      x: Math.random() * width,
+      y: Math.random() * height,
+      r: Math.random() * 2.5 + 1.2,
+      dx: (Math.random() - 0.5) * 0.55,
+      dy: (Math.random() - 0.5) * 0.55,
+      alpha: Math.random() * 0.4 + 0.15
+    }));
+
+    function drawParticles() {
+      ctx.clearRect(0, 0, width, height);
+      for (let i = 0; i < particles.length; i++) {
+        const p = particles[i];
+        p.x += p.dx;
+        p.y += p.dy;
+        if (p.x < 0 || p.x > width) p.dx *= -1;
+        if (p.y < 0 || p.y > height) p.dy *= -1;
+        ctx.beginPath();
+        ctx.arc(p.x, p.y, p.r, 0, Math.PI * 2);
+        ctx.fillStyle = `rgba(249, 115, 22, ${p.alpha})`;
+        ctx.fill();
+        for (let j = i + 1; j < particles.length; j++) {
+          const p2 = particles[j];
+          const dist = Math.hypot(p.x - p2.x, p.y - p2.y);
+          if (dist < 130) {
+            ctx.beginPath();
+            ctx.moveTo(p.x, p.y);
+            ctx.lineTo(p2.x, p2.y);
+            ctx.strokeStyle = `rgba(249, 115, 22, ${(1 - dist / 130) * 0.12})`;
+            ctx.lineWidth = 1;
+            ctx.stroke();
+          }
+        }
+      }
+      requestAnimationFrame(drawParticles);
+    }
+    drawParticles();
+
+    // Scroll progress bar & Back to top
+    const progressBar = document.getElementById("progress-bar");
+    const backToTop = document.getElementById("back-to-top");
+    window.addEventListener("scroll", () => {
+      const scrollTop = window.scrollY;
+      const docHeight = document.documentElement.scrollHeight - window.innerHeight;
+      progressBar.style.width = (docHeight > 0 ? (scrollTop / docHeight) * 100 : 0) + "%";
+      backToTop.classList.toggle("show", scrollTop > 400);
+    });
+    backToTop.addEventListener("click", () => window.scrollTo({ top: 0, behavior: "smooth" }));
+
+    // Cursor glow follow
+    const cursorGlow = document.getElementById("cursor-glow");
+    if (cursorGlow && window.innerWidth > 960) {
+      window.addEventListener("mousemove", (e) => {
+        cursorGlow.style.left = e.clientX + "px";
+        cursorGlow.style.top = e.clientY + "px";
+      });
+    }
+
+    // Magnetic buttons
+    if (window.innerWidth > 960) {
+      document.querySelectorAll(".magnetic").forEach((btn) => {
+        btn.addEventListener("mousemove", (e) => {
+          const rect = btn.getBoundingClientRect();
+          const x = e.clientX - rect.left - rect.width / 2;
+          const y = e.clientY - rect.top - rect.height / 2;
+          btn.style.transform = `translate(${x * 0.18}px, ${y * 0.22}px) scale(1.04)`;
+        });
+        btn.addEventListener("mouseleave", () => { btn.style.transform = ""; });
+      });
+    }
+
+    // 3D tilt + spotlight on cards
+    document.querySelectorAll(".tilt-card").forEach((card) => {
+      card.addEventListener("mousemove", (e) => {
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mx", `${(x / rect.width) * 100}%`);
+        card.style.setProperty("--my", `${(y / rect.height) * 100}%`);
+        const rotateX = ((y - rect.height / 2) / (rect.height / 2)) * -7;
+        const rotateY = ((x - rect.width / 2) / (rect.width / 2)) * 7;
+        card.style.transform = `perspective(900px) rotateX(${rotateX}deg) rotateY(${rotateY}deg) translateY(-6px)`;
+      });
+      card.addEventListener("mouseleave", () => { card.style.transform = ""; });
+    });
+
+    // Smooth reveal animations on scroll
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting) entry.target.classList.add("visible");
+      });
+    }, { threshold: 0.12 });
+    document.querySelectorAll(".reveal").forEach((el) => observer.observe(el));
+
+    // Animated counters
+    let countersStarted = false;
+    const countersStrip = document.getElementById("counters-strip");
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !countersStarted) {
+          countersStarted = true;
+          document.querySelectorAll(".counter").forEach((el) => {
+            const target = parseFloat(el.dataset.target);
+            const decimals = parseInt(el.dataset.decimals, 10) || 0;
+            const suffix = el.dataset.suffix || "";
+            const duration = 1400;
+            const startTime = performance.now();
+            function update(now) {
+              const progress = Math.min((now - startTime) / duration, 1);
+              const eased = 1 - Math.pow(1 - progress, 3);
+              el.textContent = (target * eased).toFixed(decimals).replace(".", ",") + suffix;
+              if (progress < 1) requestAnimationFrame(update);
+              else el.textContent = target.toFixed(decimals).replace(".", ",") + suffix;
+            }
+            requestAnimationFrame(update);
+          });
+        }
+      });
+    }, { threshold: 0.35 }).observe(countersStrip);
+
+    // Animated progress bars
+    let metersStarted = false;
+    const meters = document.getElementById("meters");
+    new IntersectionObserver((entries) => {
+      entries.forEach((entry) => {
+        if (entry.isIntersecting && !metersStarted) {
+          metersStarted = true;
+          document.querySelectorAll(".meter-fill").forEach((bar) => {
+            bar.style.width = bar.dataset.width;
+          });
+        }
+      });
+    }, { threshold: 0.3 }).observe(meters);
+
+    // Brand search filter
+    const brandSearch = document.getElementById("brandSearch");
+    const brandChips = document.querySelectorAll("#brandsGrid .brand-chip");
+    brandSearch.addEventListener("input", (e) => {
+      const q = e.target.value.trim().toLowerCase();
+      brandChips.forEach((chip) => {
+        const match = chip.textContent.toLowerCase().includes(q);
+        chip.classList.toggle("hidden", !match);
+      });
+    });
+
+    // Privacy modal
+    const modal = document.getElementById("privacyModal");
+    document.getElementById("openPrivacy").addEventListener("click", () => modal.classList.add("open"));
+    document.getElementById("closePrivacy").addEventListener("click", () => modal.classList.remove("open"));
+    modal.addEventListener("click", (e) => { if (e.target === modal) modal.classList.remove("open"); });
+  </script>
+</body>
+</html>
