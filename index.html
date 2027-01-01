@@ -167,14 +167,16 @@
       animation: fadeDown 0.6s ease both;
     }
     .nav { display: flex; align-items: center; justify-content: space-between; height: 76px; gap: 14px; }
-    .brand { font-weight: 900; letter-spacing: -0.4px; font-size: 1.14rem; display: flex; align-items: center; gap: 12px; }
+    .brand { font-weight: 900; letter-spacing: -0.4px; font-size: 1.14rem; display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
     .brand-mark {
       width: 38px; height: 38px; border-radius: 12px;
       background: linear-gradient(135deg, var(--accent), var(--accent-dark));
       color: #fff; display: inline-flex; align-items: center; justify-content: center;
       font-size: 0.95rem; font-weight: 900; box-shadow: 0 8px 20px rgba(249, 115, 22, 0.35);
+      flex-shrink: 0;
     }
-    .nav-actions { display: flex; align-items: center; gap: 10px; }
+    .brand-label-short { display: none; }
+    .nav-actions { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
 
     /* Странично меню (slide-out drawer) за десктоп и телефон */
     .menu-toggle {
@@ -182,6 +184,7 @@
       border: 1px solid var(--border); background: #fff; color: var(--text);
       font-family: 'Montserrat', sans-serif; font-weight: 800; font-size: 0.88rem; cursor: pointer;
       transition: border-color 0.2s ease, background 0.2s ease, transform 0.2s ease;
+      white-space: nowrap;
     }
     .menu-toggle:hover { border-color: var(--accent); background: var(--bg-soft); color: var(--accent-dark); }
     .burger-lines { display: inline-flex; flex-direction: column; gap: 4px; width: 18px; }
@@ -338,53 +341,38 @@
     .footer-link-btn { background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
     .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
 
-    /* Долна лента за бързо обаждане само на мобилно */
-    .mobile-sticky-bar {
-      display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
-      background: rgba(17, 24, 39, 0.96); backdrop-filter: blur(12px);
-      border-top: 1px solid rgba(255, 255, 255, 0.14); padding: 8px 12px; gap: 8px;
-    }
-    .mobile-sticky-bar a {
-      flex: 1; display: inline-flex; align-items: center; justify-content: center; gap: 6px;
-      padding: 10px 8px; border-radius: 11px; font-family: 'Montserrat', sans-serif;
-      font-weight: 800; font-size: 0.82rem; color: #fff; background: rgba(255,255,255,0.1);
-    }
-    .mobile-sticky-bar a.maps-mini { background: var(--accent); }
-
-    @media (min-width: 769px) {
-      .brand-label-short { display: none; }
-    }
-
     @media (max-width: 960px) {
       .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
     }
 
-    /* Компактен и къс мобилен режим */
+    /* Компактен и къс мобилен режим (без застъпващи барове и двойно лого) */
     @media (max-width: 768px) {
+      .topbar,
       .highlight-strip,
       .marquee-wrap,
       .hero-panel-wrap,
       .hero-pills,
-      .topbar,
+      .header-maps-btn,
       #cursor-glow,
       .orb {
-        display: none;
+        display: none !important;
       }
 
-      .brand-label-full { display: none; }
-      .brand-label-short { display: inline; }
+      .brand-label-full { display: none !important; }
+      .brand-label-short { display: inline !important; white-space: nowrap; }
+      .brand { gap: 8px; font-size: 1rem; }
+      .nav { height: 60px; }
 
-      .mobile-sticky-bar { display: flex; }
-      body { padding-bottom: 68px; }
-
-      section { padding: 24px 0; }
-      .hero { padding: 22px 0 18px; gap: 14px; grid-template-columns: 1fr; }
-      h1 { font-size: 1.9rem; margin-bottom: 10px; }
+      body { padding-bottom: 16px; }
+      section { padding: 22px 0; }
+      .hero { padding: 20px 0 14px; gap: 12px; grid-template-columns: 1fr; }
+      h1 { font-size: 1.85rem; line-height: 1.12; margin-bottom: 10px; }
       .hero-actions { margin-top: 14px; }
       .hero-phones { margin-top: 14px; padding-top: 12px; }
-      .section-sub { margin-bottom: 16px; }
-      .grid-2, .grid-3, .grid-4 { gap: 10px; }
+      .section-sub { margin-bottom: 14px; }
+      .grid-2, .grid-3, .grid-4 { gap: 10px; grid-template-columns: 1fr; }
       .card { padding: 14px; border-radius: 14px; }
+      .footer-grid, .call-btn-pair { grid-template-columns: 1fr; }
 
       /* Марките на 1 ред с плъзгане настрани */
       .brands-grid {
@@ -418,19 +406,13 @@
       .mobile-fold-section.is-open .brands-grid { display: flex; }
       .mobile-fold-section.is-open .card { display: block; }
       .mobile-fold-section .section-title {
-        font-size: 1.35rem;
+        font-size: 1.32rem;
         margin-bottom: 0;
         display: flex;
         align-items: center;
         justify-content: space-between;
         cursor: pointer;
       }
-    }
-
-    @media (max-width: 640px) {
-      .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid, .call-btn-pair { grid-template-columns: 1fr; }
-      .header-maps-btn { display: none; }
-      .nav { height: 64px; }
     }
 
     /* Modal */
@@ -778,13 +760,6 @@
       </div>
     </div>
   </footer>
-
-  <!-- Мобилна долна лента за бърз контакт -->
-  <div class="mobile-sticky-bar" aria-label="Бърз контакт">
-    <a href="tel:+359899130633">☎ 089 913 0633</a>
-    <a href="tel:+359895033777">☎ 089 503 3777</a>
-    <a class="maps-mini" href="https://www.google.com/maps/search/?api=1&query=5PPR%2BQ4+Plovdiv" target="_blank" rel="noopener">Карта</a>
-  </div>
 
   <!-- Privacy Modal -->
   <div class="modal-overlay" id="privacy-modal" role="dialog" aria-modal="true" aria-labelledby="privacy-title">
