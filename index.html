@@ -132,10 +132,7 @@
     @keyframes floatCard { 0%, 100% { transform: translateY(0px) rotate(0deg); } 50% { transform: translateY(-10px) rotate(0.5deg); } }
     @keyframes gradientShift { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes fadeDown { from { opacity: 0; transform: translateY(-22px); } to { opacity: 1; transform: translateY(0); } }
-    @keyframes blurIn { from { opacity: 0; filter: blur(12px); transform: translateY(20px); } to { opacity: 1; filter: blur(0); transform: translateY(0); } }
-    @keyframes zoomPop { from { opacity: 0; transform: scale(0.88) translateY(26px); } to { opacity: 1; transform: scale(1) translateY(0); } }
     @keyframes marquee { from { transform: translateX(0); } to { transform: translateX(-50%); } }
-    @keyframes iconWiggle { 0%, 100% { transform: rotate(0deg) scale(1); } 25% { transform: rotate(-10deg) scale(1.1); } 75% { transform: rotate(10deg) scale(1.1); } }
     @keyframes borderSpin { 0% { background-position: 0% 50%; } 50% { background-position: 100% 50%; } 100% { background-position: 0% 50%; } }
     @keyframes shineBar { from { left: -40%; } to { left: 120%; } }
 
@@ -341,32 +338,6 @@
     .footer-link-btn { background: none; border: none; color: inherit; font: inherit; cursor: pointer; padding: 0; }
     .footer-bottom { border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: 18px; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 12px; font-size: 0.85rem; }
 
-    /* Компактен мобилен режим (автоматично при device-mobile или <= 768px) */
-    .device-mobile section,
-    @media (max-width: 768px) {
-      section { padding: 40px 0; }
-      .hero { padding: 34px 0 28px; gap: 22px; }
-      .card { padding: 18px; border-radius: 18px; }
-      .section-sub { margin-bottom: 20px; }
-      .topbar { display: none; }
-      #cursor-glow, .orb { display: none; }
-      .hero-panel-wrap { animation: none; }
-      .brand-label-full { display: none; }
-      .brand-label-short { display: inline; }
-    }
-    @media (min-width: 769px) {
-      .brand-label-short { display: none; }
-    }
-
-    @media (max-width: 960px) {
-      .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
-    }
-    @media (max-width: 640px) {
-      .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid, .call-btn-pair { grid-template-columns: 1fr; }
-      .header-maps-btn { display: none; }
-      .nav { height: 64px; }
-    }
-
     /* Долна лента за бързо обаждане само на мобилно */
     .mobile-sticky-bar {
       display: none; position: fixed; left: 0; right: 0; bottom: 0; z-index: 55;
@@ -379,10 +350,87 @@
       font-weight: 800; font-size: 0.82rem; color: #fff; background: rgba(255,255,255,0.1);
     }
     .mobile-sticky-bar a.maps-mini { background: var(--accent); }
-    .device-mobile .mobile-sticky-bar,
+
+    @media (min-width: 769px) {
+      .brand-label-short { display: none; }
+    }
+
+    @media (max-width: 960px) {
+      .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid { grid-template-columns: 1fr 1fr; }
+    }
+
+    /* Компактен и къс мобилен режим */
     @media (max-width: 768px) {
+      .highlight-strip,
+      .marquee-wrap,
+      .hero-panel-wrap,
+      .hero-pills,
+      .topbar,
+      #cursor-glow,
+      .orb {
+        display: none;
+      }
+
+      .brand-label-full { display: none; }
+      .brand-label-short { display: inline; }
+
       .mobile-sticky-bar { display: flex; }
       body { padding-bottom: 68px; }
+
+      section { padding: 24px 0; }
+      .hero { padding: 22px 0 18px; gap: 14px; grid-template-columns: 1fr; }
+      h1 { font-size: 1.9rem; margin-bottom: 10px; }
+      .hero-actions { margin-top: 14px; }
+      .hero-phones { margin-top: 14px; padding-top: 12px; }
+      .section-sub { margin-bottom: 16px; }
+      .grid-2, .grid-3, .grid-4 { gap: 10px; }
+      .card { padding: 14px; border-radius: 14px; }
+
+      /* Марките на 1 ред с плъзгане настрани */
+      .brands-grid {
+        flex-wrap: nowrap;
+        justify-content: flex-start;
+        overflow-x: auto;
+        padding-bottom: 8px;
+        -webkit-overflow-scrolling: touch;
+      }
+      .brand-chip { flex: 0 0 auto; }
+
+      /* Свиване на вторичните секции в компактни ленти на телефон */
+      .mobile-fold-section .section-sub,
+      .mobile-fold-section .grid-2,
+      .mobile-fold-section .grid-3,
+      .mobile-fold-section .grid-4,
+      .mobile-fold-section .brand-search-wrap,
+      .mobile-fold-section .brands-grid,
+      .mobile-fold-section .faq-list,
+      .mobile-fold-section .card {
+        display: none;
+      }
+      .mobile-fold-section.is-open .section-sub,
+      .mobile-fold-section.is-open .grid-2,
+      .mobile-fold-section.is-open .grid-3,
+      .mobile-fold-section.is-open .grid-4,
+      .mobile-fold-section.is-open .brand-search-wrap,
+      .mobile-fold-section.is-open .faq-list {
+        display: grid;
+      }
+      .mobile-fold-section.is-open .brands-grid { display: flex; }
+      .mobile-fold-section.is-open .card { display: block; }
+      .mobile-fold-section .section-title {
+        font-size: 1.35rem;
+        margin-bottom: 0;
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        cursor: pointer;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .hero, .grid-2, .grid-3, .grid-4, .strip-grid, .footer-grid, .call-btn-pair { grid-template-columns: 1fr; }
+      .header-maps-btn { display: none; }
+      .nav { height: 64px; }
     }
 
     /* Modal */
@@ -850,6 +898,28 @@
       }, { threshold: 0.14 });
 
       document.querySelectorAll('.reveal').forEach(function (el) { observer.observe(el); });
+
+      // Свиване на вторичните секции на телефон (акордеон)
+      if (window.matchMedia('(max-width: 768px)').matches) {
+        var foldIds = ['performance', 'brands', 'process', 'reviews', 'faq'];
+        foldIds.forEach(function (id) {
+          var sec = document.getElementById(id);
+          if (!sec) return;
+          sec.classList.add('mobile-fold-section');
+
+          var title = sec.querySelector('.section-title');
+          if (!title) return;
+
+          if (title.textContent.indexOf('▾') === -1) {
+            title.textContent = title.textContent + ' ▾';
+          }
+
+          title.addEventListener('click', function () {
+            var isOpen = sec.classList.toggle('is-open');
+            title.textContent = title.textContent.replace(/[▾▴]/g, isOpen ? '▴' : '▾');
+          });
+        });
+      }
 
       // Леки частици на фона
       var canvas = document.getElementById('particles-canvas');
